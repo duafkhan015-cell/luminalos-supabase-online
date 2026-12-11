@@ -6,6 +6,8 @@ The standalone Chromebook/download edition remains at [luminalos-online](https:/
 
 ## Hosted site
 
+GitHub Pages is enabled with the Actions workflow in this repository.
+
 The GitHub Pages site will be published at:
 
 https://duafkhan015-cell.github.io/luminalos-supabase-online/
