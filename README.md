@@ -1,27 +1,29 @@
-# LuminalOS Supabase Online
+# Scholgy.net Supabase Online
 
-This repository is the hosted, Supabase-connected edition. Visitors must enter a one-time access code to open the embedded LuminalOS site. The administrator panel remains protected by the separate administrator code.
+This is the Supabase-connected hosted Scholgy edition. It is an original coastal-city workspace with visitor-code access and a separate administrator sign-in. It does not embed Lumimc or copy its content. The visual style uses original colors, layout and CSS inspired by a neon sunset open-world game atmosphere; no GTA logos, characters or artwork are included.
 
-The standalone Chromebook/download edition remains at [luminalos-online](https://github.com/duafkhan015-cell/luminalos-online).
+## Features
+
+- Required visitor-code gate, separate admin sign-in
+- Visitor stats, search, ban/unban, activity and report export
+- One-time code generation and revoke tools
+- Original home screen and app catalog
+- Arcade mini-games, local Notes, Task Board, Focus Timer and Calculator
+- In-page Web Viewer, quick links, theme controls, fullscreen and HUD shortcuts
+- Optional prompt library
 
 ## Hosted site
 
-GitHub Pages is enabled with the Actions workflow in this repository.
-
-The GitHub Pages site will be published at:
-
 https://duafkhan015-cell.github.io/luminalos-supabase-online/
 
-If Pages has not been enabled yet, open **Settings → Pages** and select **GitHub Actions** as the publishing source. The included workflow deploys the root `index.html`.
+The Pages workflow deploys the root `index.html`. GitHub Pages is enabled with Actions.
 
 ## Supabase backend
 
-The page uses the existing Supabase project configuration in `index.html`. The project’s private admin code and code-hashing pepper are stored in Supabase Edge Function secrets, never in this repository.
+This page uses the existing Supabase project configuration in `index.html`. Private admin and code-hashing secrets stay in Supabase Edge Function secrets. The repository includes the database schema, Edge Function source and migration.
 
-The repository includes the Supabase schema, function source, and migration. The live Supabase service has not been changed by copying these files. For expiring/limited-use access codes and role-based admin controls to work online, run `supabase/migrations/20261210000000_admin_code_limits.sql` in the Supabase SQL Editor, then deploy `supabase/functions/luminal-api/index.ts`.
+The live Supabase service has not been updated with the new migration/function yet. Apply `supabase/migrations/20261210000000_admin_code_limits.sql` in the Supabase SQL Editor, then deploy `supabase/functions/luminal-api/index.ts`, to enable expiration, multi-use codes and owner/admin/moderator roles. Until then, the existing online visitor-code gate and basic admin functions remain in use; advanced controls stay hidden.
 
-Visitor codes are one-time by default. Admin roles are owner, admin, and moderator; the first administrator created on a fresh schema becomes the owner. Existing project administrators should be reviewed before applying the migration.
+## Chromebook/download project
 
-## Limits
-
-The original Lumimc site remains hosted separately and needs internet access. A public static HTML page can be inspected, but visitor-code validation for this edition is checked by Supabase. The admin code and code pepper must remain private Edge Function secrets.
+The separate Chromebook/download version is [luminalos-online](https://github.com/duafkhan015-cell/luminalos-online). If this Supabase edition is opened as a downloaded file, it also has a local mode; local records do not sync across devices. Those local codes are visible in this public HTML source and are only a basic gate.
